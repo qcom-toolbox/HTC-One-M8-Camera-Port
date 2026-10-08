@@ -87,6 +87,35 @@ dynamic section). The binary manifest is edited in place (SDK numbers are
 integers; the application class name is replaced by a string of equal length).
 The result is zip-aligned and signed with `apksigner`.
 
+## Sense clock widgets (Android 12 - 17)
+
+```sh
+python3 htc_flipclock.py --backup /path/to/TWRP/BACKUPS/<serial>/<date> --install
+```
+
+Rebuilds all seven widgets from HTC's `HtcWeatherClockWidget` ("Clock Weather
+1-7"): analog, digital, dual (two cities), the flip clock, the 4x1 weather clock,
+its transparent version, and weather.
+
+The stock widget can't be patched like the camera: its clocks are custom views
+hosted by HTC's Sense launcher (e.g. `com.htc.android.home.clock.FlipClockView`),
+and its weather comes from HTC's weather provider. So `htc_flipclock.py` builds a
+small new app (source in `flipclock/`) that re-creates each widget from HTC's own
+layouts (same pixel positions, sizes and text styles) with standard
+`RemoteViews`, so it works on any launcher. Everything visual comes from your
+backup at build time: artwork, preview images, the two Sense theme packs (as
+extra digit styles), the ROM's Roboto fonts (so it looks right on phones with
+another system font) and HTC's weather condition names in 49 languages.
+
+* The flip clock's cards flip every minute. The analog clocks use Android's
+  `AnalogClock` with HTC's hands, so they tick on their own.
+* Weather comes from [Open-Meteo](https://open-meteo.com), which is free and
+  needs no key. Open the app (or tap a widget's weather or city) to set the
+  location and pick °C/°F. Per widget: the second city of the dual clock, and the
+  digit style of the 4x1 clocks.
+* Ticks use a non-wakeup exact alarm (`USE_EXACT_ALARM`), so no battery is used
+  while the screen is off. When the phone wakes, the clocks catch up.
+
 ## License
 
 MIT for the script (see `LICENSE`). HTC apps are not covered by it and are not

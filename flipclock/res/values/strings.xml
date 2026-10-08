@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sense Clocks</string>
+    <string name="name_analog">Analog clock</string>
+    <string name="name_digital">Digital clock</string>
+    <string name="name_dual">Dual clock</string>
+    <string name="name_flip">Flip clock</string>
+    <string name="name_clock4x1">Weather clock</string>
+    <string name="name_trans4x1">Weather clock (transparent)</string>
+    <string name="name_weather">Weather</string>
+    <string name="desc_analog">HTC analog clock with date and city</string>
+    <string name="desc_digital">HTC digital clock with date and city</string>
+    <string name="desc_dual">HTC clocks for here and a second city</string>
+    <string name="desc_flip">The HTC flip clock with weather</string>
+    <string name="desc_clock4x1">HTC clock with weather on a panel</string>
+    <string name="desc_trans4x1">HTC clock with weather, no background</string>
+    <string name="desc_weather">HTC weather</string>
+    <string name="set_location">Tap to set location</string>
+    <string name="set_city">Tap to set city</string>
+    <string name="here">Here</string>
+    <string name="updating">Updating…</string>
+</resources>
